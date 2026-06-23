@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="theme-color" content="#0A0A0F"/>
+  <title>FocusFlow</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body class="dark">
+
+<!-- ══════════════════════════════════════════════════
+     SPLASH / LOADING
+══════════════════════════════════════════════════ -->
+<div id="splash" class="splash">
+  <div class="splash-logo">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <rect width="64" height="64" rx="16" fill="url(#splash-grad)"/>
+      <circle cx="32" cy="34" r="16" stroke="white" stroke-width="2.5" stroke-opacity="0.9"/>
+      <path d="M32 22v12l7 5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 10h12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <defs>
+        <linearGradient id="splash-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#007AFF"/><stop offset="1" stop-color="#0040CC"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="splash-name">FocusFlow</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     ONBOARDING
+══════════════════════════════════════════════════ -->
+<div id="onboarding" class="screen hidden">
+  <!-- Animated background blobs -->
+  <div class="ob-blob ob-blob-1"></div>
+  <div class="ob-blob ob-blob-2"></div>
+  <div class="ob-blob ob-blob-3"></div>
+
+  <!-- Skip button -->
+  <button id="ob-skip" class="ob-skip">Lewati</button>
+
+  <!-- Slides -->
+  <div class="ob-slider" id="ob-slider">
+
+    <!-- Slide 1 -->
+    <div class="ob-slide">
+      <div class="ob-art ob-art-1">
+        <svg viewBox="0 0 200 200" fill="none">
+          <!-- Outer glow ring -->
+          <circle cx="100" cy="100" r="85" stroke="url(#g-blue)" stroke-width="1.5" stroke-opacity="0.3"/>
+          <!-- Progress ring -->
+          <circle cx="100" cy="100" r="70" stroke="url(#g-blue)" stroke-width="8"
+            stroke-linecap="round" stroke-dasharray="330 110" transform="rotate(-90 100 100)"/>
+          <!-- Inner circle -->
+          <circle cx="100" cy="100" r="52" fill="rgba(0,122,255,0.1)"/>
+          <!-- Clock hands -->
+          <line x1="100" y1="100" x2="100" y2="68" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          <line x1="100" y1="100" x2="124" y2="116" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="4" fill="white"/>
+          <!-- Tick marks -->
+          <path d="M100 32 v8 M148 52 l-6 6 M168 100 h-8 M148 148 l-6-6 M100 168 v-8 M52 148 l6-6 M32 100 h8 M52 52 l6 6" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="g-blue" x1="15" y1="15" x2="185" y2="185" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#007AFF"/><stop offset="1" stop-color="#5AC8FA"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="ob-text">
+        <h1>Deep Focus,<br/>Tanpa Distraksi</h1>
+        <p>Teknik Pomodoro yang didesain ulang. 25 menit fokus penuh, lalu istirahat yang menyegarkan.</p>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="ob-slide">
+      <div class="ob-art ob-art-2">
+        <svg viewBox="0 0 200 200" fill="none">
+          <rect x="30" y="40" width="140" height="120" rx="16" fill="rgba(48,209,88,0.08)" stroke="rgba(48,209,88,0.3)" stroke-width="1.5"/>
+          <!-- Task rows -->
+          <rect x="48" y="64" width="18" height="18" rx="9" fill="#30D158"/>
+          <path d="M53 73l3.5 3.5 6-7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="74" y="67" width="72" height="12" rx="6" fill="rgba(255,255,255,0.15)"/>
+
+          <rect x="48" y="94" width="18" height="18" rx="9" fill="#30D158"/>
+          <path d="M53 103l3.5 3.5 6-7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="74" y="97" width="55" height="12" rx="6" fill="rgba(255,255,255,0.15)"/>
+
+          <rect x="48" y="124" width="18" height="18" rx="9" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="74" y="127" width="80" height="12" rx="6" fill="rgba(255,255,255,0.08)"/>
+
+          <!-- Streak flame -->
+          <text x="152" y="48" font-size="24">🔥</text>
+          <rect x="140" y="52" width="36" height="18" rx="9" fill="rgba(255,107,53,0.2)"/>
+          <text x="148" y="65" font-size="11" fill="#FF6B35" font-family="Inter" font-weight="700">7</text>
+        </svg>
+      </div>
+      <div class="ob-text">
+        <h1>Tugas &amp; Kebiasaan<br/>Yang Selesai</h1>
+        <p>Kelola tugas, bangun kebiasaan harian, dan pantau streak kamu. Langkah kecil, perubahan besar.</p>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="ob-slide">
+      <div class="ob-art ob-art-3">
+        <svg viewBox="0 0 200 200" fill="none">
+          <!-- Bar chart -->
+          <rect x="28" y="120" width="20" height="40" rx="5" fill="url(#g-orange)" opacity="0.5"/>
+          <rect x="56" y="95"  width="20" height="65" rx="5" fill="url(#g-orange)" opacity="0.6"/>
+          <rect x="84" y="75"  width="20" height="85" rx="5" fill="url(#g-orange)" opacity="0.75"/>
+          <rect x="112" y="55" width="20" height="105" rx="5" fill="url(#g-orange)"/>
+          <rect x="140" y="80" width="20" height="80" rx="5" fill="url(#g-orange)" opacity="0.7"/>
+          <!-- Baseline -->
+          <line x1="24" y1="162" x2="176" y2="162" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+          <!-- Labels -->
+          <text x="33" y="175" font-size="9" fill="rgba(255,255,255,0.4)" font-family="Inter">Sen</text>
+          <text x="61" y="175" font-size="9" fill="rgba(255,255,255,0.4)" font-family="Inter">Sel</text>
+          <text x="89" y="175" font-size="9" fill="rgba(255,255,255,0.4)" font-family="Inter">Rab</text>
+          <text x="115" y="175" font-size="9" fill="rgba(255,255,255,0.8)" font-family="Inter" font-weight="600">Kam</text>
+          <text x="145" y="175" font-size="9" fill="rgba(255,255,255,0.4)" font-family="Inter">Jum</text>
+          <!-- Brain icon -->
+          <circle cx="148" cy="44" r="20" fill="rgba(255,107,53,0.15)"/>
+          <text x="138" y="51" font-size="18">🧠</text>
+          <defs>
+            <linearGradient id="g-orange" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#FF6B35"/><stop offset="1" stop-color="#FFD60A"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="ob-text">
+        <h1>Insight Produktivitas<br/>Personal Kamu</h1>
+        <p>Data nyata tentang cara kamu bekerja. Temukan jam puncak fokus dan tingkatkan performa.</p>
+      </div>
+    </div>
+
+  </div><!-- /ob-slider -->
+
+  <!-- Indicators -->
+  <div class="ob-dots" id="ob-dots">
+    <span class="ob-dot active"></span>
+    <span class="ob-dot"></span>
+    <span class="ob-dot"></span>
+  </div>
+
+  <!-- CTA -->
+  <div class="ob-footer">
+    <button id="ob-next" class="btn-primary">Lanjut</button>
+    <div id="ob-name-wrap" class="ob-name-wrap hidden">
+      <input id="ob-name" class="glass-input" type="text" placeholder="Nama kamu (opsional)" maxlength="32" autocomplete="off"/>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     MAIN APP
+══════════════════════════════════════════════════ -->
+<div id="app" class="screen hidden">
+
+  <!-- Global ambient bg -->
+  <div class="app-bg" id="app-bg"></div>
+
+  <!-- ─── HEADER (dynamic) ─── -->
+  <header class="app-header glass-surface" id="app-header">
+    <div class="header-left">
+      <div class="app-logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="url(#logo-g)"/>
+          <circle cx="14" cy="15" r="7" stroke="white" stroke-width="1.8"/>
+          <path d="M14 10v5l3.5 2.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="logo-g" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#007AFF"/><stop offset="1" stop-color="#0040CC"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="header-title" id="header-title">Home</span>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="btn-theme" title="Toggle theme" aria-label="Toggle theme">
+        <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" class="hidden"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-notif" title="Notifications" aria-label="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="notif-dot hidden" id="notif-dot"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── TAB PAGES ─── -->
+  <main class="app-main" id="app-main">
+
+    <!-- ════════ HOME ════════ -->
+    <section id="page-home" class="page active">
+      <div class="scroll-area">
+
+        <!-- Greeting -->
+        <div class="greeting-block">
+          <p class="greeting-sub" id="greeting-sub">Selamat datang</p>
+          <h2 class="greeting-main" id="greeting-main">Halo, Pengguna 👋</h2>
+          <p class="greeting-date" id="greeting-date"></p>
+        </div>
+
+        <!-- Quick stats row -->
+        <div class="quick-stats">
+          <div class="quick-stat glass-card" id="qs-streak">
+            <div class="qs-icon">🔥</div>
+            <div class="qs-val" id="qs-streak-val">0</div>
+            <div class="qs-label">Hari Streak</div>
+          </div>
+          <div class="quick-stat glass-card" id="qs-sessions">
+            <div class="qs-icon">⏱</div>
+            <div class="qs-val" id="qs-session-val">0</div>
+            <div class="qs-label">Sesi Hari Ini</div>
+          </div>
+          <div class="quick-stat glass-card" id="qs-tasks">
+            <div class="qs-icon">✅</div>
+            <div class="qs-val" id="qs-task-val">0</div>
+            <div class="qs-label">Tugas Selesai</div>
+          </div>
+        </div>
+
+        <!-- Daily goal -->
+        <div class="glass-card goal-card">
+          <div class="goal-ring-area">
+            <svg class="goal-svg" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" class="ring-track"/>
+              <circle cx="50" cy="50" r="42" class="ring-fill" id="home-goal-ring"
+                stroke-dasharray="264" stroke-dashoffset="264"
+                transform="rotate(-90 50 50)"/>
+            </svg>
+            <div class="goal-inner">
+              <span class="goal-num" id="home-goal-num">0</span>
+              <span class="goal-denom" id="home-goal-denom">/6</span>
+            </div>
+          </div>
+          <div class="goal-info">
+            <div class="goal-label">Target Fokus Hari Ini</div>
+            <div class="goal-desc" id="home-goal-desc">0 dari 6 sesi selesai</div>
+            <div class="goal-cta" id="home-goal-cta">Mulai sesi sekarang →</div>
+            <div class="goal-progress-bar">
+              <div class="goal-progress-fill" id="home-goal-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active timer banner -->
+        <div class="glass-card timer-banner hidden" id="home-timer-banner">
+          <div class="tb-pulse"></div>
+          <div class="tb-info">
+            <span class="tb-type" id="tb-type">Sesi Fokus</span>
+            <span class="tb-time mono" id="tb-time">25:00</span>
+          </div>
+          <button class="tb-btn" onclick="Nav.go('timer')">Lihat →</button>
+        </div>
+
+        <!-- Tasks preview -->
+        <div class="glass-card">
+          <div class="card-row">
+            <span class="card-title">Tugas Hari Ini</span>
+            <span class="card-badge" id="home-task-badge">0/0</span>
+          </div>
+          <div id="home-task-list" class="home-task-list">
+            <div class="empty-mini">Belum ada tugas — tambahkan di tab Tasks</div>
+          </div>
+        </div>
+
+        <!-- Motivational quote -->
+        <div class="glass-card quote-card" id="quote-card">
+          <div class="quote-icon">💡</div>
+          <p class="quote-text" id="quote-text">"Fokus adalah seni menolak hal-hal yang tidak penting."</p>
+          <span class="quote-author" id="quote-author">— Warren Buffett</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════ TIMER ════════ -->
+    <section id="page-timer" class="page">
+      <div class="scroll-area timer-area">
+
+        <!-- Session type selector -->
+        <div class="session-selector" id="session-selector">
+          <button class="sess-pill active" data-type="focus">Fokus</button>
+          <button class="sess-pill" data-type="shortBreak">Istirahat Singkat</button>
+          <button class="sess-pill" data-type="longBreak">Istirahat Panjang</button>
+        </div>
+
+        <!-- Big timer ring -->
+        <div class="timer-ring-wrap" id="timer-ring-wrap">
+          <svg class="timer-svg" viewBox="0 0 340 340" id="timer-svg">
+            <defs>
+              <linearGradient id="tg-focus" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#007AFF"/><stop offset="100%" stop-color="#5AC8FA"/>
+              </linearGradient>
+              <linearGradient id="tg-shortBreak" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#30D158"/><stop offset="100%" stop-color="#A2D9A5"/>
+              </linearGradient>
+              <linearGradient id="tg-longBreak" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF6B35"/><stop offset="100%" stop-color="#FFD60A"/>
+              </linearGradient>
+              <filter id="glow-filter">
+                <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
+                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- Track (background ring) -->
+            <circle cx="170" cy="170" r="145" class="t-track"/>
+            <!-- Subtle inner shadow -->
+            <circle cx="170" cy="170" r="125" class="t-inner"/>
+            <!-- Active progress ring -->
+            <circle cx="170" cy="170" r="145" class="t-progress" id="t-progress"
+              stroke-dasharray="911.1" stroke-dashoffset="0"
+              transform="rotate(-90 170 170)"
+              stroke="url(#tg-focus)"
+              filter="url(#glow-filter)"/>
+            <!-- Dot marker at end of progress -->
+            <circle r="7" class="t-dot" id="t-dot" cx="170" cy="25" fill="#007AFF"/>
+          </svg>
+
+          <!-- Center content -->
+          <div class="timer-center">
+            <div class="t-session-type" id="t-session-type">FOKUS</div>
+            <div class="t-time mono" id="t-time">25:00</div>
+            <div class="t-session-info" id="t-session-info">Sesi 1 dari 4</div>
+          </div>
+        </div>
+
+        <!-- Session dots (visual progress toward long break) -->
+        <div class="session-dots" id="session-dots">
+          <span class="sdot" data-i="0"></span>
+          <span class="sdot" data-i="1"></span>
+          <span class="sdot" data-i="2"></span>
+          <span class="sdot" data-i="3"></span>
+        </div>
+
+        <!-- Controls -->
+        <div class="timer-controls">
+          <button class="t-ctrl" id="t-reset" title="Reset">
+            <svg viewBox="0 0 24 24" width="22" fill="none">
+              <path d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 3v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="t-ctrl t-play" id="t-play">
+            <svg id="play-icon" viewBox="0 0 24 24" width="32" fill="currentColor"><path d="M8 5l13 7-13 7V5z"/></svg>
+            <svg id="pause-icon" viewBox="0 0 24 24" width="32" fill="currentColor" class="hidden"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+          <button class="t-ctrl" id="t-skip" title="Lewati">
+            <svg viewBox="0 0 24 24" width="22" fill="none">
+              <polygon points="5,4 15,12 5,20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <line x1="19" y1="4" x2="19" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Timer settings -->
+        <div class="glass-card timer-settings">
+          <div class="ts-row">
+            <span class="ts-label">⏱ Durasi Fokus</span>
+            <div class="ts-stepper">
+              <button class="step-btn" data-target="focus" data-dir="-1">−</button>
+              <span class="step-val" id="step-focus">25</span>
+              <span class="step-unit">mnt</span>
+              <button class="step-btn" data-target="focus" data-dir="1">+</button>
+            </div>
+          </div>
+          <div class="ts-row">
+            <span class="ts-label">☕ Istirahat Singkat</span>
+            <div class="ts-stepper">
+              <button class="step-btn" data-target="shortBreak" data-dir="-1">−</button>
+              <span class="step-val" id="step-short">5</span>
+              <span class="step-unit">mnt</span>
+              <button class="step-btn" data-target="shortBreak" data-dir="1">+</button>
+            </div>
+          </div>
+          <div class="ts-row">
+            <span class="ts-label">🌙 Istirahat Panjang</span>
+            <div class="ts-stepper">
+              <button class="step-btn" data-target="longBreak" data-dir="-1">−</button>
+              <span class="step-val" id="step-long">15</span>
+              <span class="step-unit">mnt</span>
+              <button class="step-btn" data-target="longBreak" data-dir="1">+</button>
+            </div>
+          </div>
+          <div class="ts-row">
+            <span class="ts-label">🎯 Target Harian</span>
+            <div class="ts-stepper">
+              <button class="step-btn" data-target="dailyGoal" data-dir="-1">−</button>
+              <span class="step-val" id="step-goal">6</span>
+              <span class="step-unit">sesi</span>
+              <button class="step-btn" data-target="dailyGoal" data-dir="1">+</button>
+            </div>
+          </div>
+          <div class="ts-row">
+            <span class="ts-label">🔔 Suara selesai</span>
+            <label class="toggle">
+              <input type="checkbox" id="toggle-sound" checked/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="ts-row">
+            <span class="ts-label">🔄 Auto-lanjut</span>
+            <label class="toggle">
+              <input type="checkbox" id="toggle-auto"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════ TASKS ════════ -->
+    <section id="page-tasks" class="page">
+      <div class="scroll-area">
+
+        <!-- Add task form -->
+        <div class="glass-card add-form">
+          <div class="add-input-row">
+            <input id="task-input" class="glass-input flex-1" type="text"
+              placeholder="Tambah tugas baru…" maxlength="120" autocomplete="off"/>
+            <button id="btn-add-task" class="btn-icon-add" aria-label="Tambah">
+              <svg viewBox="0 0 24 24" width="20" fill="none">
+                <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="add-options">
+            <div class="option-group">
+              <label class="opt-label">Prioritas</label>
+              <div class="priority-pills" id="priority-pills">
+                <button class="p-pill" data-val="low">Rendah</button>
+                <button class="p-pill active" data-val="medium">Sedang</button>
+                <button class="p-pill" data-val="high">Tinggi</button>
+              </div>
+            </div>
+            <div class="option-group">
+              <label class="opt-label">Tanggal</label>
+              <input type="date" id="task-date" class="glass-input date-input"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters + search -->
+        <div class="task-toolbar">
+          <div class="filter-tabs" id="filter-tabs">
+            <button class="f-tab active" data-filter="all">Semua <span class="f-count" id="fc-all">0</span></button>
+            <button class="f-tab" data-filter="active">Aktif <span class="f-count" id="fc-active">0</span></button>
+            <button class="f-tab" data-filter="completed">Selesai <span class="f-count" id="fc-done">0</span></button>
+            <button class="f-tab" data-filter="high">Prioritas ⬆ <span class="f-count" id="fc-high">0</span></button>
+          </div>
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" width="14" fill="none" class="search-icon"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="task-search" class="search-input" type="text" placeholder="Cari tugas…"/>
+          </div>
+        </div>
+
+        <!-- Task list -->
+        <div id="task-list"></div>
+
+        <!-- Empty state -->
+        <div id="task-empty" class="empty-state hidden">
+          <div class="empty-art">
+            <svg viewBox="0 0 120 120" fill="none" width="100">
+              <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
+              <circle cx="60" cy="60" r="38" stroke="rgba(255,255,255,0.04)" stroke-width="1.5"/>
+              <path d="M42 60l12 12 24-24" stroke="rgba(255,255,255,0.15)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="empty-title" id="empty-title">Kanvas kamu kosong</p>
+          <p class="empty-sub">Tambah tugas pertamamu di atas</p>
+        </div>
+
+        <!-- Sort controls -->
+        <div class="sort-row">
+          <span class="sort-label">Urutkan:</span>
+          <button class="sort-btn active" data-sort="date">Terbaru</button>
+          <button class="sort-btn" data-sort="priority">Prioritas</button>
+          <button class="sort-btn" data-sort="name">A–Z</button>
+        </div>
+
+        <!-- Bulk actions (visible when tasks exist) -->
+        <div class="bulk-row" id="bulk-row">
+          <button class="bulk-btn" id="btn-clear-done">Hapus selesai</button>
+          <button class="bulk-btn" id="btn-check-all">Centang semua</button>
+        </div>
+
+        <!-- ─ Habits ─ -->
+        <div class="section-title">Kebiasaan Harian</div>
+        <div id="habit-list"></div>
+
+        <div id="habit-empty" class="empty-state hidden">
+          <p class="empty-sub">Belum ada kebiasaan</p>
+        </div>
+
+        <!-- Add habit -->
+        <div class="glass-card add-form" style="margin-top:0">
+          <div class="add-input-row">
+            <input id="habit-input" class="glass-input flex-1" type="text"
+              placeholder="Tambah kebiasaan baru…" maxlength="80" autocomplete="off"/>
+            <button id="btn-add-habit" class="btn-icon-add" aria-label="Tambah">
+              <svg viewBox="0 0 24 24" width="20" fill="none">
+                <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════ INSIGHTS ════════ -->
+    <section id="page-insights" class="page">
+      <div class="scroll-area">
+
+        <!-- Period selector -->
+        <div class="period-tabs" id="period-tabs">
+          <button class="period-tab active" data-period="7">7 Hari</button>
+          <button class="period-tab" data-period="30">30 Hari</button>
+          <button class="period-tab" data-period="all">Semua</button>
+        </div>
+
+        <!-- Stat grid -->
+        <div class="stat-grid">
+          <div class="glass-card stat-tile blue">
+            <div class="stat-icon">⏱</div>
+            <div class="stat-num" id="ins-total-time">0h 0m</div>
+            <div class="stat-desc">Total Fokus</div>
+          </div>
+          <div class="glass-card stat-tile green">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-num" id="ins-sessions">0</div>
+            <div class="stat-desc">Total Sesi</div>
+          </div>
+          <div class="glass-card stat-tile orange">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-num" id="ins-streak">0</div>
+            <div class="stat-desc">Streak Saat Ini</div>
+          </div>
+          <div class="glass-card stat-tile purple">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-num" id="ins-longest">0</div>
+            <div class="stat-desc">Streak Terpanjang</div>
+          </div>
+        </div>
+
+        <!-- Weekly bar chart -->
+        <div class="glass-card">
+          <div class="card-row">
+            <span class="card-title">Sesi Fokus Mingguan</span>
+            <span class="card-sub" id="chart-total">0 sesi</span>
+          </div>
+          <div class="bar-chart" id="bar-chart"></div>
+        </div>
+
+        <!-- Task completion donut -->
+        <div class="glass-card completion-card">
+          <div class="card-row"><span class="card-title">Penyelesaian Tugas</span></div>
+          <div class="completion-body">
+            <div class="donut-wrap">
+              <svg viewBox="0 0 100 100" width="100">
+                <circle cx="50" cy="50" r="38" class="ring-track" stroke-width="9"/>
+                <circle cx="50" cy="50" r="38" class="ring-fill green-ring" id="comp-ring"
+                  stroke-dasharray="238.8" stroke-dashoffset="238.8"
+                  stroke-width="9" transform="rotate(-90 50 50)"/>
+              </svg>
+              <div class="donut-center">
+                <span class="donut-pct" id="comp-pct">0%</span>
+              </div>
+            </div>
+            <div class="completion-info">
+              <div class="ci-row">
+                <span class="ci-dot blue"></span>
+                <span class="ci-label">Selesai</span>
+                <span class="ci-val" id="comp-done">0</span>
+              </div>
+              <div class="ci-row">
+                <span class="ci-dot gray"></span>
+                <span class="ci-label">Aktif</span>
+                <span class="ci-val" id="comp-active">0</span>
+              </div>
+              <div class="comp-msg" id="comp-msg">Terus semangat!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Peak focus time -->
+        <div class="glass-card peak-card">
+          <div class="peak-left">
+            <div class="card-title">Waktu Fokus Puncak</div>
+            <div class="peak-time" id="peak-time">—</div>
+            <div class="card-sub" id="peak-sub">Selesaikan lebih banyak sesi untuk mengetahui waktu terbaikmu</div>
+          </div>
+          <div class="peak-art">🧠</div>
+        </div>
+
+        <!-- Heatmap (last 5 weeks) -->
+        <div class="glass-card">
+          <div class="card-row"><span class="card-title">Aktivitas Fokus</span></div>
+          <div class="heatmap" id="heatmap"></div>
+          <div class="heatmap-legend">
+            <span class="hm-label">Kurang</span>
+            <span class="hm-box lv0"></span>
+            <span class="hm-box lv1"></span>
+            <span class="hm-box lv2"></span>
+            <span class="hm-box lv3"></span>
+            <span class="hm-box lv4"></span>
+            <span class="hm-label">Banyak</span>
+          </div>
+        </div>
+
+        <!-- Sessions log -->
+        <div class="glass-card">
+          <div class="card-row">
+            <span class="card-title">Riwayat Sesi</span>
+            <button class="link-btn" id="btn-clear-sessions">Hapus semua</button>
+          </div>
+          <div id="session-log"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── BOTTOM TAB BAR ─── -->
+  <nav class="tab-bar glass-surface" id="tab-bar">
+    <button class="tab active" data-page="home">
+      <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+        <path d="M3 12L12 3l9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Home</span>
+    </button>
+    <button class="tab" data-page="timer">
+      <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+        <circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 9v4l3 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M9 3h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>Fokus</span>
+    </button>
+    <button class="tab" data-page="tasks">
+      <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+        <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="9" y="3" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Tugas</span>
+    </button>
+    <button class="tab" data-page="insights">
+      <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+        <path d="M3 3v18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M7 16l4-6 4 3 5-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Insights</span>
+    </button>
+  </nav>
+
+</div><!-- /#app -->
+
+<!-- ══════════════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════════════ -->
+
+<!-- Session complete modal -->
+<div id="modal-complete" class="modal-overlay hidden">
+  <div class="modal glass-card">
+    <div class="modal-art" id="modal-art">🎉</div>
+    <h3 class="modal-title" id="modal-title">Sesi Selesai!</h3>
+    <p class="modal-body" id="modal-body">Kerja bagus! Saatnya istirahat.</p>
+    <button class="btn-primary" id="modal-ok">Lanjutkan</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
